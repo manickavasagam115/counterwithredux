@@ -5,12 +5,9 @@ const counter = createSlice(
         name: 'counter',
         initialState: 0,
         reducers:{
-            inc:(state,action)=>{
-                state=state+1
-            },
-            dec:(state,action)=>{
-                state=state-1
-            }
+            inc:(state)=>state+1,
+            dec:(state)=>state-1
+            
         }
     }
 )
