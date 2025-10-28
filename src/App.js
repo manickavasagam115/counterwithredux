@@ -1,22 +1,30 @@
 import logo from './logo.svg';
 import './App.css';
+import { useDispatch, useSelector } from 'react-redux';
+import { dec, inc } from './redux/reducer/simpleCounter';
 
 function App() {
+  const data = useSelector(state => state.employee);
+  const intitialCount = useSelector(state=>state.counter);
+  const dispatch = useDispatch()
+  console.log(data,intitialCount,"checkinng the dat...")
+
   return (
     <div className="App">
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>
+          {intitialCount}
+        </h1>
+       <button
+       onClick={()=>{dispatch(inc())}}
+       >Increement</button>
+       <div>
+
+       </div>
+       <button
+       onClick={()=>{dispatch(dec())}}
+       >Decreement</button>
       </header>
     </div>
   );
